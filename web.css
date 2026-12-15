@@ -54,46 +54,45 @@
 }
 
 
-/* 이미지 위 버튼 영역 */
+/*  버튼 영역 */
 
 .preview-buttons {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 35px;
-    
+    position: static;
+
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 15px;
+    flex-wrap: wrap;
 
-    z-index: 2;
+    gap: 12px;
+    margin-top: 30px;
+
+    width: 100%;
 }
-
-
-/* a .preview-btn{color: #FFFFF7;} */
-/* 이미지 위 버튼 */
 
 .preview-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    /* background-color: #232323; */
-    padding: 13px 22px;
-    
-    text-decoration: none;
+
+    gap: 8px;
+    padding: 13px 20px;
+
     border: 1px solid currentColor;
     border-radius: 30px;
 
-    font-size: 14px;
+    text-decoration: none;
+    font-size: 13px;
 
+    white-space: nowrap;
     transition: 0.3s;
 }
 
 .preview-btn:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    background-color: #1D1D1B;
+    color: #FFFFF7;
 }
+
 
 
 /* =================================
@@ -178,17 +177,20 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    
+
+    
 }
 
 .tool-list span {
     display: inline-flex;
     align-items: center;
-
+    
     padding: 12px 18px;
+   
+    border: 1px solid #999999;
 
-    border: 1px solid currentColor;
-
-    font-size: 14px;
+    font-size: 10px;
 }
 
 
@@ -231,6 +233,18 @@
     .project-overview h4 {
         margin-bottom: 8px;
     }
+
+
+     .preview-buttons {
+        margin-top: 22px;
+        gap: 10px;
+    }
+
+    .preview-btn {
+        padding: 11px 17px;
+        font-size: 12px;
+    }
+
 }
 
 @media (max-width: 600px) {
@@ -248,18 +262,28 @@
         height: 240px; 
     }
 
-    .preview-buttons {
-        flex-direction: row; /* 세로 배치 대신 가로 배치로 높이 절약 */
-        bottom: 12px;
+      .preview-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        width: 100%;
         gap: 8px;
+
+        margin-top: 20px;
     }
 
     .preview-btn {
-        font-size: 11px;
-        padding: 8px 12px;
-        gap: 6px;
-    }
+        width: 100%;
+        min-width: 0;
 
+        padding: 10px 5px;
+        font-size: 11px;
+
+        white-space: normal;
+        text-align: center;
+
+        box-sizing: border-box;
+    }
     .project-category span {
         font-size: 13px;
     }
@@ -300,3 +324,12 @@
     }
 }
 
+
+
+@media (max-width: 360px) {
+
+    .preview-buttons {
+        grid-template-columns: 1fr;
+    }
+
+}
